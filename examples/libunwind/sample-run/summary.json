@@ -1,0 +1,24 @@
+{
+  "case": {
+    "case_id": "launchpad-plucky-amd64-arm64-libunwind-f18b55e03a91",
+    "target_arch": "aarch64",
+    "input_form": "archive"
+  },
+  "model": "gpt-6.1-sol",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_seconds": 269.2,
+  "agent_version": "1.0.0",
+  "status": "completed",
+  "run_outcome": "finished",
+  "delivery": "candidate_ready",
+  "modified_paths": [
+    "debian/rules"
+  ],
+  "model_calls": 30,
+  "usage": {
+    "prompt_tokens": 1191931,
+    "completion_tokens": 5695,
+    "total_tokens": 1197626
+  }
+}

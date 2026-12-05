@@ -1,0 +1,38 @@
+{
+  "build": {
+    "architecture": "aarch64",
+    "backend": "deb-obs-build",
+    "buildconfig": "config/ubuntu-plucky-proposed-arm64-buildconfig",
+    "dependency_dirs": [
+      "dependencies/ubuntu-plucky-arm64",
+      "dependencies/ubuntu-plucky-all"
+    ],
+    "dependency_lock": "config/dependency-lock.json",
+    "jobs": 2,
+    "recipe": "input/libunwind_1.8.1-0.1.dsc",
+    "timeout_seconds": 3600,
+    "vm_type": "docker:privileged"
+  },
+  "case_id": "launchpad-plucky-amd64-arm64-libunwind-f18b55e03a91",
+  "expected_artifacts": {
+    "binary": [
+      "libunwind-dev_*_arm64.deb"
+    ],
+    "source": [
+      "libunwind_*.dsc"
+    ]
+  },
+  "package_type": "deb",
+  "patch_policy": {
+    "allowed_paths": [
+      "input/**"
+    ],
+    "forbidden_paths": [
+      "manifest.json",
+      "config/**",
+      "dependencies/**"
+    ]
+  },
+  "schema_version": "1.0",
+  "security_mode": "privileged"
+}

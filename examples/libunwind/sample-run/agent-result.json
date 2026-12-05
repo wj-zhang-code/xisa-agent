@@ -1,0 +1,139 @@
+{
+  "schema_version": "0.1",
+  "status": "completed",
+  "agent_version": "1.0.0",
+  "run_outcome": "finished",
+  "message": "Added an arm64-only `DEB_CFLAGS_MAINT_APPEND = -mno-outline-atomics` in `debian/rules`. The target AArch64 GCC 14 build was emitting the hidden `__aarch64_cas8_acq_rel` helper for the generic library's 64-bit atomic compare-exchange, and the helper could not be referenced from the shared library at test link time. The source x86_64 build does not use this AArch64 outlined-atomic lowering. Text consistency validation passed; no compiler or package build was available for execution.",
+  "unresolved": [
+    "The independent target build was not executable in this run, so final package-build success remains to be verified externally."
+  ],
+  "modified_paths": [
+    "debian/rules"
+  ],
+  "model_calls": 30,
+  "successful_responses": 30,
+  "tool_calls": 30,
+  "usage": {
+    "prompt_tokens": 1191931,
+    "completion_tokens": 5695,
+    "total_tokens": 1197626
+  },
+  "usage_complete": true,
+  "final_candidate_exposed_to_review": true,
+  "delivered_on": null,
+  "quilt_patch": null,
+  "closure": {
+    "arch_difference": "The source build is x86_64 while the target build is AArch64/arm64. GCC 14 on AArch64 outlines 64-bit atomic compare-exchange operations into a hidden libgcc CAS helper; the x86_64 compiler path does not produce that AArch64 helper. The arm64-only build flag disables outlined atomics while preserving the atomic operation and all tests.",
+    "diagnostics": [
+      {
+        "id": "D1",
+        "status": "fixed",
+        "by": "debian/rules: arm64 now appends -mno-outline-atomics to the target C build flags."
+      },
+      {
+        "id": "D2",
+        "status": "consequence",
+        "of": "D1"
+      },
+      {
+        "id": "D3",
+        "status": "consequence",
+        "of": "D1"
+      },
+      {
+        "id": "D4",
+        "status": "fixed",
+        "by": "debian/rules: the same arm64-only flag applies to the AArch64 shared-library code used by Gperf-trace."
+      }
+    ]
+  },
+  "closure_gate": {
+    "candidate_key": "7031a3557d256d87",
+    "source_version": 1,
+    "checked_at_call": 30,
+    "rejected_at_call": null,
+    "feedback_calls": [],
+    "checks": [
+      {
+        "call": 30,
+        "gaps": [],
+        "obligations": []
+      }
+    ],
+    "gaps": [],
+    "obligations": [],
+    "feedback_delivered": false
+  },
+  "candidate_gates": [
+    {
+      "candidate_key": "7031a3557d256d87",
+      "source_version": 1,
+      "checked_at_call": 30,
+      "rejected_at_call": null,
+      "feedback_calls": [],
+      "checks": [
+        {
+          "call": 30,
+          "gaps": [],
+          "obligations": []
+        }
+      ],
+      "gaps": [],
+      "obligations": [],
+      "feedback_delivered": false
+    }
+  ],
+  "calibrated_oracles": {
+    "kind": "none",
+    "step": "dh_auto_build",
+    "calibrations": 0,
+    "oracles": [],
+    "repeat_rejections": 0,
+    "history": []
+  },
+  "target_view": {
+    "platforms": {
+      "source": "x86_64",
+      "target": "aarch64"
+    },
+    "presence_holes": [],
+    "checks": 1,
+    "findings": 0
+  },
+  "delivery": "candidate_ready",
+  "source_package": {
+    "format": "3.0 (quilt)",
+    "dsc": "libunwind_1.8.1-0.1.dsc",
+    "rebuilt": true,
+    "rewritten": [
+      "libunwind_1.8.1-0.1.debian.tar.xz",
+      "libunwind_1.8.1-0.1.dsc"
+    ],
+    "upstream_patch": null
+  },
+  "model": {
+    "adapter": "official-chat-v1",
+    "model_alias": "gpt-6.1-sol",
+    "max_completion_tokens": 32768,
+    "request_seconds": 600,
+    "connect_seconds": 10,
+    "automatic_retries": 0
+  },
+  "budget": {
+    "max_calls": 64,
+    "wall_seconds": 1140,
+    "context_chars": 200000,
+    "cleanup_seconds": 10,
+    "capture_content": true,
+    "closure_check": true,
+    "obligation_check": true,
+    "oracle_check": true,
+    "target_view": true
+  },
+  "verification": {
+    "build": "not_executed",
+    "official_canonical": "not_assessed",
+    "semantic_correctness": "not_proven"
+  },
+  "elapsed_seconds": 268.7883
+}
